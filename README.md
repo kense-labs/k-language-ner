@@ -1,6 +1,6 @@
 # k-language-ner
 
-K1752 · 命名实体识别 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1752 · 命名实体识别 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 规则驱动命名实体识别器（NER），提取大写专名（PER/ORG）、@账号（HANDLE）与数字实体（NUM）及其精确字节起止位置。
 
@@ -11,7 +11,7 @@ K1752 · 命名实体识别 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import language_ner;`：
 
 ```sh
-k add kense-labs/k-language-ner --version "^0.1.0"
+k add kense-labs/k-language-ner --version "^0.1.1"
 k lock
 k audit
 ```
