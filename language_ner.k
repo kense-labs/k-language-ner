@@ -1,7 +1,7 @@
 namespace language_ner;
 
 import std;
-import .internal.core;
+import .internal.language_ner_core;
 
 struct NerSpans {
     ok:     bool    = false,
@@ -28,7 +28,7 @@ fn detect_entities(text: const u8[:], max_entities: i64) -> NerSpans {
         let s = i;
         while i < text.len && text[i] != 32 { i += 1; }
         if i > s {
-            let k = core::entity_kind(text, s, i);
+            let k = language_ner_core::entity_kind(text, s, i);
             if k > 0 {
                 let idx = out.count;
                 out.starts[idx] = s;
