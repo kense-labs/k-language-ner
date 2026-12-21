@@ -12,12 +12,12 @@ struct NerSpans {
     kinds:  i64[16] = [0; 16],
 }
 
-fn ner_diagnostic(rc: i64) -> const u8[:] {
+inline fn ner_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "max_entities must be in 1..16";
 }
 
-fn detect_entities(text: const u8[:], max_entities: i64) -> NerSpans {
+inline fn detect_entities(text: const u8[:], max_entities: i64) -> NerSpans {
     if max_entities < 1 || max_entities > 16 {
         return NerSpans { ok: false, rc: 1, .. };
     }
@@ -30,7 +30,7 @@ fn detect_entities(text: const u8[:], max_entities: i64) -> NerSpans {
         if i > s {
             let k = language_ner_core::entity_kind(text, s, i);
             if k > 0 {
-                let idx = out.count;
+                let idx = out.count & 15;
                 out.starts[idx] = s;
                 out.ends[idx] = i;
                 out.kinds[idx] = k;
